@@ -23,7 +23,8 @@ macOS（Apple Silicon）を **Nix で宣言的に管理する** ための設定�
 ├── home/                # home-manager（ユーザー環境）
 │   ├── default.nix      #   CLI パッケージ、PATH、環境変数、dotfiles のリンク
 │   ├── zsh.nix          #   zsh（oh-my-zsh, p10k, autosuggestions, syntax-highlighting, エイリアス）
-│   └── git.nix          #   git の設定
+│   ├── git.nix          #   git の設定（1Password の SSH 鍵でコミット署名）
+│   └── ssh.nix          #   ssh の設定（1Password の SSH エージェントを使う）
 └── config/              # アプリの設定ファイル本体（ホームからシンボリックリンクされる）
     ├── p10k.zsh         #   → ~/.p10k.zsh
     ├── ghostty/         #   → ~/.config/ghostty
