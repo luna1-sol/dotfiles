@@ -18,7 +18,7 @@
     oh-my-zsh = {
       enable = true;
       plugins = [ "git" ];
-      # テーマは下の plugins で p10k を読むので空にする
+      # テーマは下の plugins で p10k を読むので空に
     };
 
     plugins = [
@@ -64,14 +64,14 @@
       rebuild = "sudo darwin-rebuild switch --flake ${repoPath}";
     };
 
-    # T3 Code のテレメトリを無効にする
+    # T3 Code のテレメトリを無効
     sessionVariables = {
       T3CODE_TELEMETRY_ENABLED = "false";
       T3CODE_OTEL_SDK_DISABLED = "true";
     };
 
     # 旧 ~/.zprofile（brew shellenv で /opt/homebrew/bin を先頭に入れていた）を
-    # home-manager 管理に置き換えるため、中身は空でも生成させる
+    # home-manager 管理に置き換えるため、中身は空でも生成
     profileExtra = "# managed by home-manager";
 
     initContent = lib.mkMerge [
