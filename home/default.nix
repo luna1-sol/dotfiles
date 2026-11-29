@@ -3,6 +3,8 @@ let
   # リポジトリ内のファイルへ直接シンボリックリンクを張る（編集が即反映され、
   # LazyVim の lazy-lock.json や `p10k configure` の書き込みもそのまま残る）
   link = path: config.lib.file.mkOutOfStoreSymlink "${repoPath}/${path}";
+
+  dotnet = pkgs.dotnet-sdk_10; # .NET 10 SDK（ランタイムも含む）
 in
 {
   imports = [
@@ -19,6 +21,7 @@ in
     bat
     cmake
     curl
+    dotnet
     eza
     fastfetch
     fd
@@ -53,6 +56,9 @@ in
 
   programs.fzf.enable = true;
 
+  # .NET の SDK の場所。IDE（C# Dev Kit, Rider）やグローバルツールがこれで SDK を見つける
+  home.sessionVariables.DOTNET_ROOT = "${dotnet}/share/dotnet";
+
   # Java（旧 Homebrew の openjdk@21）。java / javac を入れて JAVA_HOME も設定する
   programs.java = {
     enable = true;
@@ -69,6 +75,7 @@ in
   home.sessionPath = [
     "${homeDirectory}/.local/bin"
     "${homeDirectory}/.cargo/bin"
+    "${homeDirectory}/.dotnet/tools" # dotnet tool install -g で入るもの
     "${homeDirectory}/.antigravity-ide/antigravity-ide/bin"
     "${homeDirectory}/.lmstudio/bin"
   ];
